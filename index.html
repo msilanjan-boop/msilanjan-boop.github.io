@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Personal portfolio of Silanjan Mukherjee, B.Tech Computer Science student at REVA University, Bangalore.">
+
+    <meta name="theme-color" content="#090909">
+
+    <title>Silanjan Mukherjee | Student Portfolio</title>
+
+    <style>
+
+        /* ==============================
+           GENERAL STYLING
+        ============================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --background: #090909;
+            --secondary: #111111;
+            --card: #171717;
+            --red: #b91c2c;
+            --light-red: #e63946;
+            --white: #ffffff;
+            --gray: #aaaaaa;
+            --border: #292929;
+        }
+
+        html {
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--background);
+            color: var(--white);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        section {
+            padding: 100px 0;
+            scroll-margin-top: 95px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .section-title span {
+            color: var(--light-red);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 50px;
+        }
+
+
+        /* ==============================
+           KEYBOARD ACCESSIBILITY
+        ============================== */
+
+        a:focus-visible {
+            outline: 3px solid #ff6874;
+            outline-offset: 5px;
+            border-radius: 4px;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 5px;
+        }
+
+        .nav-links a:focus-visible {
+            color: var(--light-red);
+            outline: 2px solid var(--light-red);
+            outline-offset: 6px;
+        }
+
+        .project-link:focus-visible {
+            color: white;
+            outline: 2px solid var(--light-red);
+            outline-offset: 5px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+
+        /* ==============================
+           NAVIGATION BAR
+        ============================== */
+
+        header {
+            background: rgba(9, 9, 9, 0.96);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid #252525;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--white);
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--light-red);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: #cccccc;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--light-red);
+        }
+
+
+        /* ==============================
+           HERO SECTION
+        ============================== */
+
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+
+            background:
+                radial-gradient(
+                    circle at 80% 40%,
+                    rgba(185, 28, 44, 0.15),
+                    transparent 35%
+                );
+
+            padding-top: 120px;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--light-red);
+            background: rgba(185, 28, 44, 0.12);
+            border: 1px solid rgba(185, 28, 44, 0.4);
+            padding: 8px 18px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(42px, 7vw, 72px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 span {
+            color: var(--light-red);
+        }
+
+        .hero-content h2 {
+            font-size: 25px;
+            color: #cccccc;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            color: var(--gray);
+            font-size: 17px;
+            max-width: 650px;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 25px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--light-red);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--light-red);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--red);
+            transform: translateY(-3px);
+        }
+
+
+        /* ==============================
+           ABOUT SECTION
+        ============================== */
+
+        #about {
+            background: var(--secondary);
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .education-box {
+            margin-top: 35px;
+            padding: 25px;
+            background: var(--card);
+            border-left: 4px solid var(--red);
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .education-box h3 {
+            color: var(--light-red);
+            margin-bottom: 8px;
+        }
+
+        .education-box p {
+            margin: 5px 0;
+            font-size: 15px;
+        }
+
+
+        /* ==============================
+           PROJECTS SECTION
+        ============================== */
+
+        #projects {
+            background: var(--background);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .project-card {
+            background: var(--card);
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: 0.3s;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--light-red);
+            box-shadow: 0 10px 30px rgba(185, 28, 44, 0.12);
+        }
+
+        .project-icon {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: var(--gray);
+            font-size: 15px;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .project-link {
+            color: var(--light-red);
+            font-weight: 600;
+            transition: 0.3s;
+            align-self: flex-start;
+        }
+
+        .project-link:hover {
+            color: white;
+            letter-spacing: 1px;
+        }
+
+
+        /* ==============================
+           SKILLS SECTION
+        ============================== */
+
+        #skills {
+            background: var(--secondary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .skill-item {
+            background: var(--card);
+            padding: 22px 10px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .skill-item:hover {
+            background: var(--red);
+            border-color: var(--light-red);
+            transform: translateY(-5px);
+        }
+
+
+        /* ==============================
+           CONTACT SECTION
+        ============================== */
+
+        #contact {
+            background:
+                radial-gradient(
+                    circle at 50% 100%,
+                    rgba(185, 28, 44, 0.12),
+                    transparent 55%
+                ),
+                var(--background);
+        }
+
+        .contact-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .contact-content > p {
+            color: var(--gray);
+            margin-bottom: 40px;
+            font-size: 17px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .contact-card {
+            background: linear-gradient(
+                145deg,
+                #1b1b1b,
+                #101010
+            );
+
+            border: 1px solid #303030;
+            border-radius: 12px;
+            padding: 30px 20px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--red);
+            transform: scaleX(0);
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--light-red);
+            transform: translateY(-7px);
+            box-shadow: 0 10px 30px rgba(185, 28, 44, 0.15);
+        }
+
+        .contact-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: rgba(185, 28, 44, 0.15);
+            border: 1px solid rgba(230, 57, 70, 0.35);
+            font-size: 27px;
+        }
+
+        .contact-card h3 {
+            color: var(--light-red);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .contact-card p {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .contact-placeholder {
+            display: inline-block;
+            padding: 8px 12px;
+            background: rgba(185, 28, 44, 0.10);
+            border: 1px dashed rgba(230, 57, 70, 0.45);
+            border-radius: 6px;
+            color: #e5a0a5;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-card a {
+            display: inline-block;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--light-red);
+        }
+
+        .contact-note {
+            margin-top: 30px;
+            padding: 18px;
+            background: rgba(185, 28, 44, 0.08);
+            border: 1px solid rgba(185, 28, 44, 0.25);
+            border-radius: 8px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            background: #050505;
+            border-top: 1px solid #252525;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        footer p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        footer span {
+            color: var(--light-red);
+        }
+
+
+        /* ==============================
+           TABLET RESPONSIVENESS
+        ============================== */
+
+        @media (max-width: 900px) {
+
+            .container {
+                width: 90%;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-card:last-child {
+                grid-column: 1 / -1;
+            }
+
+        }
+
+
+        /* ==============================
+           MOBILE RESPONSIVENESS
+        ============================== */
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 90%;
+            }
+
+            nav {
+                min-height: 85px;
+                flex-direction: column;
+                justify-content: center;
+                gap: 10px;
+                padding: 12px 0;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            html {
+                scroll-padding-top: 115px;
+            }
+
+            section {
+                padding: 80px 0;
+                scroll-margin-top: 110px;
+            }
+
+            #home {
+                min-height: 100vh;
+                padding-top: 145px;
+                padding-bottom: 60px;
+            }
+
+            .hero-content h1 {
+                font-size: 43px;
+            }
+
+            .hero-content h2 {
+                font-size: 20px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .section-subtitle {
+                margin-bottom: 35px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card {
+                padding: 25px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .skill-item {
+                padding: 18px 8px;
+                font-size: 14px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-card:last-child {
+                grid-column: auto;
+            }
+
+            .contact-card {
+                padding: 25px 18px;
+            }
+
+            .education-box {
+                padding: 20px;
+            }
+
+        }
+
+
+        /* ==============================
+           SMALL MOBILE SCREENS
+        ============================== */
+
+        @media (max-width: 360px) {
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .nav-links {
+                gap: 11px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <div class="container">
+
+            <nav aria-label="Main navigation">
+
+                <a href="#home" class="logo">
+                    Silanjan<span>.</span>
+                </a>
+
+                <ul class="nav-links">
+
+                    <li><a href="#about">About</a></li>
+
+                    <li><a href="#projects">Projects</a></li>
+
+                    <li><a href="#skills">Skills</a></li>
+
+                    <li><a href="#contact">Contact</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section id="home">
+
+        <div class="container">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    B.Tech CSE Student | 3rd Semester
+                </div>
+
+                <h1>
+                    Hi, I'm <span>Silanjan</span> Mukherjee.
+                </h1>
+
+                <h2>
+                    Aspiring Software Developer
+                </h2>
+
+                <p>
+                    I'm a Computer Science and Engineering student at
+                    REVA University, Bangalore. I enjoy programming,
+                    solving problems, building projects, and exploring
+                    new technologies. I'm constantly learning and working
+                    towards becoming a skilled software developer.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#projects" class="btn btn-primary">
+                        Explore My Projects
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline">
+                        Contact Me
+                    </a>
+
+                    <a
+                        href="https://github.com/msilanjan-boop"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-outline">
+
+                        View GitHub Profile ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                About <span>Me</span>
+            </h2>
+
+            <p class="section-subtitle">
+                Get to know me and my journey.
+            </p>
+
+            <div class="about-content">
+
+                <p>
+                    I'm Silanjan Mukherjee, a Computer Science and
+                    Engineering student passionate about technology
+                    and software development.
+                </p>
+
+                <p>
+                    I enjoy learning programming languages, exploring
+                    how software works, and improving my problem-solving
+                    skills through coding challenges and practical projects.
+                    I have also started exploring collaborative development
+                    using Git and GitHub.
+                </p>
+
+                <p>
+                    My goal is to become a skilled software developer,
+                    gain practical industry experience through internships,
+                    and continuously improve my technical abilities.
+                </p>
+
+                <div class="education-box">
+
+                    <h3>🎓 Education</h3>
+
+                    <p>
+                        <strong>Degree:</strong>
+                        B.Tech in Computer Science and Engineering
+                    </p>
+
+                    <p>
+                        <strong>University:</strong>
+                        REVA University, Bangalore
+                    </p>
+
+                    <p>
+                        <strong>Current Semester:</strong>
+                        3rd Semester
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS SECTION -->
+
+    <section id="projects">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                My <span>Projects</span>
+            </h2>
+
+            <p class="section-subtitle">
+                A collection of my learning and development projects.
+            </p>
+
+            <div class="projects-grid">
+
+
+                <!-- PROJECT 1 -->
+
+                <div class="project-card">
+
+                    <div class="project-icon">💻</div>
+
+                    <h3>Hello World</h3>
+
+                    <p>
+                        A beginner GitHub collaboration project where
+                        I learned repositories, commits, branches,
+                        pull requests, and collaborative development
+                        using GitHub Live Share.
+                    </p>
+
+                    <a
+                        href="https://github.com/msilanjan-boop/hello-world"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link">
+
+                        View on GitHub ↗
+
+                    </a>
+
+                </div>
+
+
+                <!-- PROJECT 2 -->
+
+                <div class="project-card">
+
+                    <div class="project-icon">⌨️</div>
+
+                    <h3>LeetCode Solutions</h3>
+
+                    <p>
+                        A Java problem-solving repository containing
+                        solutions to coding challenges including
+                        Two Sum, Reverse String, Valid Anagram,
+                        Binary Search, Valid Parentheses, and more.
+                    </p>
+
+                    <a
+                        href="https://github.com/msilanjan-boop/leetcode-solutions"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link">
+
+                        View on GitHub ↗
+
+                    </a>
+
+                </div>
+
+
+                <!-- PROJECT 3 -->
+
+                <div class="project-card">
+
+                    <div class="project-icon">🤝</div>
+
+                    <h3>Pair Programming</h3>
+
+                    <p>
+                        Collaborated with my partner Sulekha using
+                        GitHub Live Share on the Hello World repository.
+                        Together, we worked on a greeting function and
+                        learned teamwork, collaborative coding,
+                        version control, commits, and pull requests.
+                    </p>
+
+                    <a
+                        href="https://github.com/msilanjan-boop/hello-world"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link">
+
+                        View Collaboration ↗
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+
+    <section id="skills">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                My <span>Skills</span>
+            </h2>
+
+            <p class="section-subtitle">
+                Technologies and abilities I'm developing.
+            </p>
+
+            <div class="skills-grid">
+
+                <div class="skill-item">C</div>
+
+                <div class="skill-item">Python</div>
+
+                <div class="skill-item">Java</div>
+
+                <div class="skill-item">HTML</div>
+
+                <div class="skill-item">CSS</div>
+
+                <div class="skill-item">SQL</div>
+
+                <div class="skill-item">Git</div>
+
+                <div class="skill-item">GitHub</div>
+
+                <div class="skill-item">Problem-solving</div>
+
+                <div class="skill-item">Communication</div>
+
+                <div class="skill-item">Teamwork</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section id="contact">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Get In <span>Touch</span>
+            </h2>
+
+            <p class="section-subtitle">
+                Let's connect and explore opportunities.
+            </p>
+
+            <div class="contact-content">
+
+                <p>
+                    I'm interested in connecting with fellow developers,
+                    learning from new experiences, and exploring
+                    software development internship opportunities.
+                    Feel free to connect with me through the platforms below.
+                </p>
+
+                <div class="contact-grid">
+
+
+                    <!-- EMAIL -->
+
+                    <div class="contact-card">
+
+                        <div class="contact-icon">📧</div>
+
+                        <h3>Email</h3>
+
+                        <p>
+                            For professional and general enquiries.
+                        </p>
+
+                        <span class="contact-placeholder">
+                            Email address to be added
+                        </span>
+
+                    </div>
+
+
+                    <!-- LINKEDIN -->
+
+                    <div class="contact-card">
+
+                        <div class="contact-icon">💼</div>
+
+                        <h3>LinkedIn</h3>
+
+                        <p>
+                            Connect with me professionally.
+                        </p>
+
+                        <span class="contact-placeholder">
+                            LinkedIn profile to be added
+                        </span>
+
+                    </div>
+
+
+                    <!-- GITHUB -->
+
+                    <div class="contact-card">
+
+                        <div class="contact-icon">🐙</div>
+
+                        <h3>GitHub</h3>
+
+                        <p>
+                            Explore my coding projects and repositories.
+                        </p>
+
+                        <a
+                            href="https://github.com/msilanjan-boop"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Visit My GitHub ↗
+
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+                <div class="contact-note">
+
+                    I'm always open to learning, collaboration,
+                    meaningful connections, and new opportunities.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            Designed and built by
+            <span>Silanjan Mukherjee</span>
+            | © 2026 All Rights Reserved.
+        </p>
+
+        <p>
+            Learning. Building. Growing.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
